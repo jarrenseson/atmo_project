@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 from pathlib import Path
 
@@ -19,7 +20,9 @@ def _plain(value):
     if isinstance(value, (list, tuple)):
         return [_plain(v) for v in value]
     if isinstance(value, np.generic):
-        return value.item()
+        value = value.item()
+    if isinstance(value, float) and not math.isfinite(value):
+        return None  # JSON has no NaN or infinity
     if isinstance(value, (str, int, float, bool)) or value is None:
         return value
     return repr(value)
@@ -43,5 +46,5 @@ def log_model(model: str, model_type: str, hyperparameters: dict, metrics: dict)
         n += 1
     entry = {"model": model, "type": model_type, "created_at": now.isoformat(timespec="seconds"),
              "hyperparameters": _plain(hyperparameters), "metrics": _plain(metrics)}
-    path.write_text(json.dumps(entry, indent=2) + "\n")
+    path.write_text(json.dumps(entry, indent=2, allow_nan=False) + "\n")
     return path

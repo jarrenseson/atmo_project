@@ -15,7 +15,7 @@
 !/wildfire_dataset_final.parquet
 !/.gitattributes
 !/models/
-!/models/baseline.ipynb
+!/models/*.ipynb
 !/model_log.py
 !/model_log.json
 !/logs/
