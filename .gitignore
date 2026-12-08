@@ -18,3 +18,5 @@
 !/models/baseline.ipynb
 !/model_log.py
 !/model_log.json
+!/logs/
+!/logs/*.json

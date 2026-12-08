@@ -1,13 +1,15 @@
-"""Keep model_log.json up to date with each trained and tested model."""
+"""Write one JSON log file to logs/ each time a model is trained and tested."""
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
-LOG_PATH = Path(__file__).resolve().parent / "model_log.json"
+LOG_DIR = Path(__file__).resolve().parent / "logs"
 
 
 def _plain(value):
@@ -23,16 +25,23 @@ def _plain(value):
     return repr(value)
 
 
-def log_model(model: str, model_type: str, hyperparameters: dict, metrics: dict) -> None:
-    """Add or replace one model's entry in model_log.json.
+def log_model(model: str, model_type: str, hyperparameters: dict, metrics: dict) -> Path:
+    """Save a new log file for one trained model and return its path.
 
-    model_type is "baseline" or "optimized". An entry with the same model name and
-    type is replaced, so retraining a model updates its entry instead of adding another.
+    model_type is "baseline" or "optimized". Files are named
+    <YYYY-MM-DD_HHMMSS>_<type>_<model>.json, so every run keeps its own file.
     """
     if model_type not in ("baseline", "optimized"):
         raise ValueError('model_type must be "baseline" or "optimized"')
-    entries = json.loads(LOG_PATH.read_text()) if LOG_PATH.exists() else []
-    entry = {"model": model, "type": model_type,
+    now = dt.datetime.now()
+    slug = re.sub(r"[^a-z0-9]+", "_", model.lower()).strip("_")
+    LOG_DIR.mkdir(exist_ok=True)
+    path = LOG_DIR / f"{now:%Y-%m-%d_%H%M%S}_{model_type}_{slug}.json"
+    n = 2
+    while path.exists():
+        path = LOG_DIR / f"{now:%Y-%m-%d_%H%M%S}_{model_type}_{slug}_{n}.json"
+        n += 1
+    entry = {"model": model, "type": model_type, "created_at": now.isoformat(timespec="seconds"),
              "hyperparameters": _plain(hyperparameters), "metrics": _plain(metrics)}
-    entries = [e for e in entries if (e["model"], e["type"]) != (model, model_type)] + [entry]
-    LOG_PATH.write_text(json.dumps(entries, indent=2) + "\n")
+    path.write_text(json.dumps(entry, indent=2) + "\n")
+    return path
