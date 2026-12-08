@@ -882,7 +882,7 @@ def main():
     parser.add_argument("--raw", type=Path, default=RAW_DEFAULT, help="Folder containing the source subfolders")
     parser.add_argument("--output", type=Path, default=HERE / "wildfire_dataset")
     parser.add_argument("--single-file", type=Path,
-                        help="Final Parquet file; defaults to OUTPUT.parquet")
+                        help="Final Parquet file; defaults to OUTPUT_final.parquet")
     parser.add_argument("--combine-only", action="store_true",
                         help="Make the single file from existing monthly parts without rereading raw data")
     parser.add_argument("--start", type=parse_month, default=dt.date(2000, 4, 1), help="First target month, YYYY-MM")
@@ -900,7 +900,7 @@ def main():
     parser.add_argument("--skip-proximity", action="store_true", help="Pilot only: leave road and stream distances null")
     parser.add_argument("--resume", action="store_true", help="Keep existing complete month partitions")
     args = parser.parse_args()
-    args.single_file = (args.single_file or Path(str(args.output) + ".parquet")).resolve()
+    args.single_file = (args.single_file or Path(str(args.output) + "_final.parquet")).resolve()
     if args.bbox and not (args.bbox[0] < args.bbox[2] and args.bbox[1] < args.bbox[3]):
         parser.error("--bbox must be WEST SOUTH EAST NORTH")
     if args.search_miles <= 0 or args.tile_cells <= 0:

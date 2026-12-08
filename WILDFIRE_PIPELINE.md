@@ -1,7 +1,7 @@
 # Wildfire aggregation pipeline
 
 `build_wildfire_dataset.py` combines the files in `raw_data` into one Parquet
-file, `wildfire_dataset.parquet`. Each row represents one 2-mile by 2-mile cell in the
+file, `wildfire_dataset_final.parquet`. Each row represents one 2-mile by 2-mile cell in the
 contiguous United States and one calendar month. The key is `(cell_id, month)`.
 `wildfire_recorded` is `1` if USDA FPA-FOD lists at least one ignition in the
 cell during that month. `0` means no fire was recorded. `fire_count` keeps the
@@ -37,7 +37,7 @@ Build or resume it with:
 python build_wildfire_dataset.py --start 2023-01 --end 2024-12 --output wildfire_dataset --resume
 ```
 
-The finished local dataset is `wildfire_dataset.parquet`. Its audit passed for
+The finished dataset is `wildfire_dataset_final.parquet`. Its audit passed for
 24 months, 779,958 cells, and 18,718,992 unique cell-month rows. It contains
 147,295 fire-positive rows. There are 15,374,711 rows with every source
 feature present.
@@ -66,11 +66,12 @@ MOD13Q1 collection cannot supply NDVI for 2000-2024 fire labels.
 
 ## Output
 
-The final file is `wildfire_dataset.parquet`. It includes the cell ID, cell
+The final file is `wildfire_dataset_final.parquet`. It includes the cell ID, cell
 center, month, target, climate, land cover, NDVI, terrain, road distance, and
 stream distance. It stores aggregation metadata in the Parquet file. Monthly
 files under `wildfire_dataset/year=YYYY/month_num=MM/` are a resume cache.
-The final file, raw sources, and monthly cache remain outside Git. The output
+The final file is stored in Git LFS. Raw sources and the monthly cache remain
+outside Git. The output
 has 20 columns; slope, aspect, curvature, and aspect encodings are omitted.
 `wildfire_dataset/_cells.parquet` stores the static grid. Recreate only the
 single file from completed monthly files with:
@@ -83,7 +84,7 @@ Read the finished file with:
 
 ```python
 import pandas as pd
-data = pd.read_parquet("wildfire_dataset.parquet")
+data = pd.read_parquet("wildfire_dataset_final.parquet")
 ```
 
 For national runs, read only the years or columns you need. Loading all months
@@ -91,10 +92,10 @@ into memory at once is likely to use too much RAM.
 Check every month and source field with:
 
 ```powershell
-python audit_wildfire_dataset.py wildfire_dataset.parquet
+python audit_wildfire_dataset.py wildfire_dataset_final.parquet
 ```
 
-The audit writes `wildfire_dataset.audit.json` with row counts, fire labels,
+The audit writes `wildfire_dataset_final.audit.json` with row counts, fire labels,
 complete feature rows, and nonmissing values for each source field.
 
 ## Feature timing and limits

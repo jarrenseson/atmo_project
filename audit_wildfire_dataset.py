@@ -1,6 +1,6 @@
 """Check the 2-mile wildfire table and write a source-feature audit.
 
-Usage: python audit_wildfire_dataset.py wildfire_dataset.parquet
+Usage: python audit_wildfire_dataset.py wildfire_dataset_final.parquet
 """
 
 from __future__ import annotations

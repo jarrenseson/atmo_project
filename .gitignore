@@ -12,3 +12,5 @@
 !/precompute_national_streams.py
 !/audit_wildfire_dataset.py
 !/wildfire_dataset_io.py
+!/wildfire_dataset_final.parquet
+!/.gitattributes
