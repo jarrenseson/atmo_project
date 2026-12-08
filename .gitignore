@@ -20,3 +20,5 @@
 !/model_log.json
 !/logs/
 !/logs/*.json
+!/outputs/
+!/outputs/*
