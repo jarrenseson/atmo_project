@@ -16,3 +16,4 @@
 !/.gitattributes
 !/models/
 !/models/baseline.ipynb
+!/models/baseline_run_log.json
