@@ -1,0 +1,25 @@
+feature,pearson_r,n,input
+tmax_c,0.023263097170503986,383188,cleaned original units
+tmin_c,0.021990581291238105,383188,cleaned original units
+precip_mm,-0.007799818902990215,383188,cleaned original units
+wind_m_s,-0.02322426736988622,383188,cleaned original units
+ndvi_prior,0.035148632686517765,354306,cleaned original units
+elevation_m,-0.019211407204991312,389980,cleaned original units
+road_distance_m,-0.016608601588065357,389980,cleaned original units
+stream_distance_m,-0.013260433491893918,389980,cleaned original units
+land_cover_11,-0.012819044091430325,389980,category indicator
+land_cover_12,-0.0005019198153569864,389980,category indicator
+land_cover_21,0.019930988034075947,389980,category indicator
+land_cover_22,0.0371819678087419,389980,category indicator
+land_cover_23,0.026975306746863038,389980,category indicator
+land_cover_24,0.0013104121742897477,389980,category indicator
+land_cover_31,-0.006895038148835314,389980,category indicator
+land_cover_41,0.01638313835441859,389980,category indicator
+land_cover_42,0.01577365724492827,389980,category indicator
+land_cover_43,0.006798823363955181,389980,category indicator
+land_cover_52,-0.026220462186037147,389980,category indicator
+land_cover_71,-0.009468089263756306,389980,category indicator
+land_cover_81,0.0077881843053099215,389980,category indicator
+land_cover_82,-0.009873920988122386,389980,category indicator
+land_cover_90,0.004637874184567956,389980,category indicator
+land_cover_95,-0.0058178353759200056,389980,category indicator

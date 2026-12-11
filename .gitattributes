@@ -1,1 +1,2 @@
 /wildfire_dataset_final.parquet filter=lfs diff=lfs merge=lfs -text
+/outputs/wildfire_model_pr_curve_points.csv filter=lfs diff=lfs merge=lfs -text
