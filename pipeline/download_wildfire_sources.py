@@ -1,6 +1,6 @@
 """Download the source data for the 2023-2024 wildfire dataset.
 
-Run ``python download_wildfire_sources.py --help`` for source groups and options.
+Run ``python pipeline/download_wildfire_sources.py --help`` for source groups and options.
 The raw source data needs about 100 GiB of disk space. NASA MODIS subsets
 require an Earthdata Login account in ~/.netrc. Downloads resume from .part
 files when the server supports byte ranges. Source files stay outside Git.
@@ -21,7 +21,7 @@ from urllib.parse import urlencode
 import requests
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 MODIS_COLLECTION = "C1748066515-LPCLOUD"
 MODIS_FIELDS = (

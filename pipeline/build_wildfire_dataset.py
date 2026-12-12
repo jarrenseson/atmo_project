@@ -1,28 +1,7 @@
-"""Build a monthly, 2-mile CONUS wildfire feature table from ``raw_data``.
+"""Build a monthly, 2-mile CONUS wildfire table from raw source files.
 
-Each output row is one equal-area grid cell and one calendar month. The target
-is 1 when FPA-FOD records at least one ignition in that cell and month, else 0.
-Weather and vegetation features are from before the target month. Monthly
-Parquet parts support resume; the final table is one Parquet file.
-
-Example (a small first run)::
-
-    python build_wildfire_dataset.py --start 2024-07 --end 2024-07 --bbox -106 39 -105 40 --output wildfire_dataset_pilot
-
-National run (2023-2024)::
-
-    python build_wildfire_dataset.py --start 2023-01 --end 2024-12 --output wildfire_dataset --resume
-
-Recreate only the single file from completed monthly parts::
-
-    python build_wildfire_dataset.py --combine-only
-
-Run ``python build_wildfire_dataset.py --help`` for all options. Complete ZIPs
-and NetCDFs are required; files ending in .part are never used.
-
-Install Python 3.11+ and the required packages: numpy, pandas, pyarrow,
-rasterio, netCDF4, h5py, pyproj, shapely, pyogrio, and geopandas. The source
-files must be placed in the local ``raw_data`` folder before a full rebuild.
+Monthly Parquet parts support resume; the final table is one Parquet file.
+See docs/pipeline.md for feature timing and limits.
 """
 
 from __future__ import annotations
@@ -43,9 +22,8 @@ import zipfile
 from contextlib import closing
 from pathlib import Path
 
-# Project packages are installed locally without changing the user's system
-# Python. A normal virtual environment also works.
-LOCAL_DEPS = Path(__file__).resolve().parent / ".deps"
+# Use local packages when this workspace has a .deps folder.
+LOCAL_DEPS = Path(__file__).resolve().parents[1] / ".deps"
 if LOCAL_DEPS.is_dir():
     sys.path.insert(0, str(LOCAL_DEPS))
 
@@ -68,7 +46,7 @@ from shapely import STRtree, points
 warnings.filterwarnings("ignore", message=r"Measured \(M\) geometry types are not supported")
 
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 RAW_DEFAULT = HERE / "raw_data"
 METADATA_KEY = b"wildfire_metadata_json"
 CRS = "EPSG:5070"  # CONUS Albers; metres and approximately equal area.

@@ -1,9 +1,8 @@
 # Local source files
 
-`raw_data/` is kept on the local computer and excluded from Git. The current
-folder is about 96 GiB, and the final single Parquet file is about 1.35 GiB.
-Allow enough disk space before you reproduce the national build. Run
-`python download_wildfire_sources.py` to get the source files. The script
+`raw_data/` is local and excluded from Git. Allow about 100 GiB for the source
+downloads, plus space for extracted files, caches, and the final dataset. Run
+`python pipeline/download_wildfire_sources.py` to get the source files. The script
 downloads into `raw_data/`, resumes partial transfers, and writes source URL
 and SHA-256 records. Use `--only gridmet` or another source group to download
 one group. Use `--verify` to check hashes of files already present.
@@ -32,14 +31,9 @@ cell mask. The local MODIS files are NASA NetCDF subsets with NDVI and quality
 fields. An Earthdata account is needed to obtain them. The 3DEP TIFFs are
 regional image-service exports at about 1 to 3 km spacing.
 
-After the files are present, the remaining processing scripts extract roads
-and make reusable distance caches:
-
-```powershell
-python extract_transportation_gpkg.py
-python precompute_national_roads.py
-python precompute_national_streams.py
-```
+After downloading, run `python pipeline/prepare_sources.py` to extract the
+road GeoPackage and cache road and stream distances. The builder checks the
+cached cell IDs and source hashes before use.
 
 The local `raw_data/` folder also contains the source catalogs and SHA-256
 records used to check the caches. A clone needs those records with the source

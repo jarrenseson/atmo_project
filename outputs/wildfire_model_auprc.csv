@@ -1,0 +1,16 @@
+feature_set,model,logged_auprc_ap,rebuilt_auprc_ap,difference,source_log
+climate only,Dummy,0.0075003846351094925,0.0075003846351094925,0.0,2026-12-08_154916_baseline_dummy_class_prior.json
+climate only,Unoptimized logistic regression,0.007569871218261377,0.007569871218261377,0.0,2026-12-08_154916_baseline_logreg_climate_only.json
+climate only,Unoptimized XGBoost,0.009323184186821591,0.009323184186821591,0.0,2026-12-08_154956_baseline_xgboost_climate_only.json
+climate only,Optimized XGBoost,0.009245267855960807,0.009196486192489556,-4.8781663471251374e-05,2026-12-08_125121_optimized_xgboost_tuned_climate_only.json
+climate only,Optimized logistic regression,,,,Not available
+landscape only,Dummy,0.0075003846351094925,0.0075003846351094925,0.0,2026-12-08_154916_baseline_dummy_class_prior.json
+landscape only,Unoptimized logistic regression,0.016465957614130982,0.016465957614130982,0.0,2026-12-08_154916_baseline_logreg_landscape_only.json
+landscape only,Unoptimized XGBoost,0.026594705437862524,0.026594705437862524,0.0,2026-12-08_154956_baseline_xgboost_landscape_only.json
+landscape only,Optimized XGBoost,0.02939654800992301,0.02939654800992301,0.0,2026-12-08_162929_optimized_xgboost_tuned_settings_landscape_only.json
+landscape only,Optimized logistic regression,,,,Not available
+climate + landscape,Dummy,0.0075003846351094925,0.0075003846351094925,0.0,2026-12-08_154916_baseline_dummy_class_prior.json
+climate + landscape,Unoptimized logistic regression,0.018451872372010673,0.018451872372010673,0.0,2026-12-08_154916_baseline_logreg_climate_landscape.json
+climate + landscape,Unoptimized XGBoost,0.024565538872227878,0.024565538872227878,0.0,2026-12-08_154956_baseline_xgboost_climate_landscape.json
+climate + landscape,Optimized XGBoost,0.028119745288305992,0.028350044036035325,0.00023029874772933362,2026-12-08_125121_optimized_xgboost_tuned_climate_landscape.json
+climate + landscape,Optimized logistic regression,,,,Not available
